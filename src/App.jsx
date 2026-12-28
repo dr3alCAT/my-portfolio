@@ -509,7 +509,7 @@ const WRITING = [
   },
   {
     title: 'The Cayley-Hamilton Theorem: A Fundamental Result', date: 'APR 2025', category: 'linear-algebra',
-    excerpt: 'Explores this cornerstone of linear algebra, every square matrix satisfies its own characteristic equation, with proof, applications, and implications for matrix computations.',
+    excerpt: 'Explores this cornerstone of linear algebra: every square matrix satisfies its own characteristic equation. Includes proof, applications, and implications for matrix computations.',
     equation: 'p(λ) = det(A − λI) = 0  ⟹  p(A) = 0',
     proof: 'The proof constructs adj(λI − A) as a polynomial in λ with matrix coefficients, multiplies both sides by (λI − A), and equates powers of λ. Substituting A for λ and using the annihilation property of the determinant completes the argument.',
     keyResult: 'Every n×n matrix A satisfies p(A) = 0. This means Aⁿ and all higher powers are linear combinations of I, A, …, A^{n−1}, enabling closed-form computation of matrix functions, exponentials, and inverses.',

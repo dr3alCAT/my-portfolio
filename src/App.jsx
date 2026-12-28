@@ -1418,9 +1418,9 @@ export default function App() {
               <div className="contact-tiles">
                 <div className="contact-tile">
                   <p className="micro-label">Email</p>
-                  <a className="contact-email" href="mailto:charlesabodunrin@student.oauife.edu.ng">
+                  <a className="contact-email" href="mailto:charlesabodunrin@gmail.com">
                     <Mail size={15} aria-hidden="true" />
-                    charlesabodunrin@student.oauife.edu.ng
+                    charlesabodunrin@gmail.com
                   </a>
                 </div>
                 <div className="contact-tile">

@@ -38,7 +38,7 @@ const fetchWithRetry = async (url, options, retries = 3) => {
 
 const AiChat = () => {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState([{ role: 'assistant', content: "Hello. I'm Charles's AI assistant — ask me about his research interests, publications, or engineering projects." }]);
+  const [msgs, setMsgs] = useState([{ role: 'assistant', content: "Hello. I'm Charles's AI assistant. Ask me about his research interests, publications, or engineering projects." }]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const endRef = useRef(null);
@@ -210,8 +210,7 @@ const THEME_OPTIONS = [
 
 const BrandName = () => (
   <>
-    <span className="brand-name">Abodunrin Charles</span>
-    <span className="brand-dot" aria-hidden="true">.</span>
+    <span className="brand-name">Abodunrin Charles</span><span className="brand-dot" aria-hidden="true">.</span>
   </>
 );
 
@@ -245,7 +244,7 @@ const Nav = ({ active, setActive, themeMode, setThemeMode, resolvedTheme }) => {
     <>
       <header className="site-header">
         <div className="header-bar">
-          <button type="button" className="brand" onClick={() => go('home')} aria-label="Abodunrin Charles — home">
+          <button type="button" className="brand" onClick={() => go('home')} aria-label="Abodunrin Charles home">
             <BrandName />
           </button>
 
@@ -425,7 +424,7 @@ const PROJECT_GROUPS = [
       {
         slug: 'nodule',
         kind: 'AI · Adaptive Learning',
-        title: 'Nodule — Adaptive Learning Platform',
+        title: 'Nodule: Adaptive Learning Platform',
         tech: ['React', 'TypeScript', 'Supabase', 'Three.js', 'AI Systems'],
         description: 'An adaptive learning platform built around Aacha, an evolving model of the learner. It connects learning material, diagnostic practice, confidence signals and concept relationships to help determine what a learner should work on next.',
         methodology: ['Designed around a learner model rather than a generic chatbot or one-shot quiz generator.', 'Connects adaptive lessons, a living knowledge map, guided practice and reinforcement.', 'Built with a React and TypeScript application stack backed by Supabase.'],
@@ -434,7 +433,7 @@ const PROJECT_GROUPS = [
       {
         slug: 'mycv',
         kind: 'Computer Vision',
-        title: 'mycv — Computer Vision from First Principles',
+        title: 'mycv: Computer Vision from First Principles',
         tech: ['Python', 'NumPy', 'Computer Vision', 'Kalman Tracking', 'Shape CNN'],
         description: 'A from-scratch computer-vision and image-processing library. Its core algorithms are implemented with NumPy, making the mathematical operations visible instead of delegating the vision pipeline to OpenCV or another compiled backend.',
         methodology: ['Implements filtering, morphology, geometric transforms, feature extraction and template matching.', 'Includes Gaussian pyramids, non-maximum suppression, motion detection and Kalman-based tracking.', 'Includes a small NumPy neural-network toolkit and a shape CNN alongside heuristic shape analysis.'],
@@ -461,7 +460,7 @@ const PROJECT_GROUPS = [
         kind: 'Embedded · IoT',
         title: 'ESP32-CAM Smart Doorbell Pro',
         tech: ['ESP32-CAM', 'C++', 'Telegram API', 'FreeRTOS'],
-        description: 'Full-stack embedded system with Telegram bot integration, on-device face recognition, OLED status display, and relay-controlled door actuation — designed for reliability in real-world WiFi environments.',
+        description: 'Full-stack embedded system with Telegram bot integration, on-device face recognition, OLED status display, and relay-controlled door actuation, designed for reliability in real-world WiFi environments.',
         methodology: ['Implemented frame validation and JPEG decompression error recovery for stable camera pipeline operation.', 'Engineered fast WiFi reconnection using RTC-cached BSSID/channel and static IP for sub-second recovery.', 'Designed ForceReply keyboard flows, anti-spam cooldowns, and inline Telegram keyboards for polished UX.'],
         link: 'https://github.com/dr3alCAT/-ESP32-CAM-Smart-Doorbell-Pro',
       },
@@ -496,10 +495,10 @@ const PROJECT_GROUPS = [
 const WRITING = [
   {
     title: 'The Lobachevsky Integral Identity', date: 'JUN 2025', category: 'mathematical-analysis',
-    excerpt: 'A profound result in mathematical analysis providing a remarkable transformation formula for integrals involving the sinc function — one of the most elegant integral transformations in classical analysis.',
+    excerpt: 'A profound result in mathematical analysis providing a remarkable transformation formula for integrals involving the sinc function, one of the most elegant integral transformations in classical analysis.',
     equation: '∫₀^∞ f(x) (sin x / x) dx = ∫₀^{π/2} f(x) dx',
     proof: 'The proof proceeds by expressing sin(x)/x via its integral representation, interchanging the order of integration (justified by Fubini\'s theorem), and exploiting the periodicity of the integrand. The sum of f evaluated over shifted half-period intervals collapses cleanly to the right-hand side.',
-    keyResult: 'Any weighted-sinc integral over the positive half-line reduces to an ordinary integral over [0, π/2] — dramatically simplifying a broad class of otherwise intractable integrals, provided f satisfies mild regularity conditions.',
+    keyResult: 'Any weighted-sinc integral over the positive half-line reduces to an ordinary integral over [0, π/2], dramatically simplifying a broad class of otherwise intractable integrals, provided f satisfies mild regularity conditions.',
   },
   {
     title: 'Integral Representation of the Dirichlet Eta Function', date: 'MAY 2025', category: 'mathematical-analysis',
@@ -510,10 +509,10 @@ const WRITING = [
   },
   {
     title: 'The Cayley-Hamilton Theorem: A Fundamental Result', date: 'APR 2025', category: 'linear-algebra',
-    excerpt: 'Explores this cornerstone of linear algebra — every square matrix satisfies its own characteristic equation — with proof, applications, and implications for matrix computations.',
+    excerpt: 'Explores this cornerstone of linear algebra, every square matrix satisfies its own characteristic equation, with proof, applications, and implications for matrix computations.',
     equation: 'p(λ) = det(A − λI) = 0  ⟹  p(A) = 0',
     proof: 'The proof constructs adj(λI − A) as a polynomial in λ with matrix coefficients, multiplies both sides by (λI − A), and equates powers of λ. Substituting A for λ and using the annihilation property of the determinant completes the argument.',
-    keyResult: 'Every n×n matrix A satisfies p(A) = 0. This means Aⁿ and all higher powers are linear combinations of I, A, …, A^{n−1} — enabling closed-form computation of matrix functions, exponentials, and inverses.',
+    keyResult: 'Every n×n matrix A satisfies p(A) = 0. This means Aⁿ and all higher powers are linear combinations of I, A, …, A^{n−1}, enabling closed-form computation of matrix functions, exponentials, and inverses.',
   },
   {
     title: 'State-Adaptive Autonomous Drone Systems for Energy Infrastructure Inspection',
@@ -629,11 +628,14 @@ const BrowserWindow = ({ path, canBack, canForward, onBack, onForward, tabs, chi
           </button>
         </div>
       </div>
-      <div className="bw-address" aria-live="polite">
+      <div className="bw-address" aria-live="polite" aria-label="Current website address" title={path}>
         <Lock size={10} aria-hidden="true" />
         <span className="bw-address-text">{path}</span>
       </div>
-      <div className="bw-bar-end" aria-hidden="true" />
+      <div className="bw-bar-end" aria-hidden="true">
+        <span className="bw-tool-mark"><ExternalLink size={14} /></span>
+        <span className="bw-tool-mark bw-tool-add"><Plus size={15} /></span>
+      </div>
     </div>
     {tabs && <div className="bw-tabs-row">{tabs}</div>}
     <div className="bw-viewport">{children}</div>
@@ -1115,7 +1117,7 @@ export default function App() {
 
               <p className="hero-desc">
                 I work where applied mathematics meets artificial intelligence, computer vision,
-                and embedded systems — building intelligent systems from the theory up, and
+                and embedded systems, building intelligent systems from the theory up, and
                 carrying them through to working software and hardware.
               </p>
 
@@ -1239,7 +1241,7 @@ export default function App() {
               tabIndex={0}
             >
               <div className="skill-panel-head">
-                <p className="micro-label">{set.category} — tools &amp; methods</p>
+                <p className="micro-label">{set.category}: tools &amp; methods</p>
                 <span className="skill-count">{set.skills.length} technologies</span>
               </div>
               <div className="skill-grid">

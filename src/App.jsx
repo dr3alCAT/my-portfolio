@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Mail, Github, MapPin, Lock,
   Sigma, Menu, X, ExternalLink, ChevronUp, ChevronLeft, ChevronRight, Sun, Moon, Monitor, Check,
-  Plus, ArrowUpRight, ArrowRight, Cpu, AudioWaveform, ScanEye, Gauge, Sparkles
+  Plus, ArrowUpRight, ArrowRight, Cpu, AudioWaveform, ScanEye, Gauge, Sparkles, PanelLeft, ChevronDown, RotateCw, Share2
 } from 'lucide-react';
 
 const IMG_SRC = '/portrait.jpg';
@@ -610,37 +610,127 @@ const FolderTabs = ({ label, section, tabs, activeId, onChange }) => {
   );
 };
 
-const BrowserWindow = ({ path, canBack, canForward, onBack, onForward, tabs, children }) => (
-  <div className="bw">
-    <div className="bw-bar">
-      <div className="bw-controls">
-        <span className="bw-dots" aria-hidden="true">
-          <span className="bw-dot bw-dot-close" />
-          <span className="bw-dot bw-dot-min" />
-          <span className="bw-dot bw-dot-max" />
-        </span>
-        <div className="bw-nav">
-          <button type="button" className="bw-navbtn" onClick={onBack} disabled={!canBack} aria-label="Back">
-            <ChevronLeft size={16} />
-          </button>
-          <button type="button" className="bw-navbtn" onClick={onForward} disabled={!canForward} aria-label="Forward">
-            <ChevronRight size={16} />
+const BrowserWindow = ({
+  path, canBack, canForward, onBack, onForward, onReload, onShare,
+  onClose, onMinimize, onMaximize, onReopen, onNavigate,
+  currentSection, minimized, closed, maximized, shareFeedback, tabs, children
+}) => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = event => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) setMenuOpen(false);
+    };
+    const onKeyDown = event => { if (event.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const selectSection = id => {
+    onNavigate(id);
+    setMenuOpen(false);
+    setSidebarOpen(false);
+  };
+
+  if (closed) {
+    return (
+      <section className="bw-closed" aria-label="Portfolio window closed">
+        <div className="bw-closed-card">
+          <span className="bw-closed-icon"><Monitor size={19} /></span>
+          <p className="bw-closed-title">Window closed</p>
+          <p className="bw-closed-copy">Your portfolio is still here when you need it.</p>
+          <button type="button" className="bw-restore-btn" onClick={onReopen}>Reopen portfolio</button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <div className={`bw${maximized ? ' is-maximized' : ''}`}>
+      <div className="bw-bar">
+        <div className="bw-controls">
+          <div className="bw-dots" role="group" aria-label="Window controls">
+            <button type="button" className="bw-dot bw-dot-close" onClick={onClose} aria-label="Close portfolio window" title="Close" />
+            <button type="button" className="bw-dot bw-dot-min" onClick={onMinimize} aria-label="Minimize portfolio window" title="Minimize" />
+            <button type="button" className="bw-dot bw-dot-max" onClick={onMaximize} aria-label={maximized ? 'Restore window size' : 'Maximize portfolio window'} aria-pressed={maximized} title={maximized ? 'Restore' : 'Maximize'} />
+          </div>
+          <div className="bw-chrome-actions">
+            <button type="button" className={`bw-toolbtn${sidebarOpen ? ' is-active' : ''}`} onClick={() => setSidebarOpen(open => !open)} aria-label={sidebarOpen ? 'Hide navigation sidebar' : 'Show navigation sidebar'} aria-expanded={sidebarOpen} aria-controls="bw-sidebar" title="Toggle sidebar">
+              <PanelLeft size={16} />
+            </button>
+            <div className="bw-menu-anchor" ref={menuRef}>
+              <button type="button" className={`bw-toolbtn${menuOpen ? ' is-active' : ''}`} onClick={() => setMenuOpen(open => !open)} aria-label="Open section menu" aria-haspopup="menu" aria-expanded={menuOpen} aria-controls="bw-section-menu" title="Browse sections">
+                <ChevronDown size={15} />
+              </button>
+              {menuOpen && (
+                <div className="bw-menu" id="bw-section-menu" role="menu" aria-label="Portfolio sections">
+                  <p className="bw-menu-label">Go to section</p>
+                  {NAV_ITEMS.map((item,index) => (
+                    <button key={item.id} type="button" role="menuitem" className={`bw-menu-item${currentSection===item.id?' is-current':''}`} onClick={() => selectSection(item.id)}>
+                      <span className="bw-menu-index">{String(index).padStart(2,'0')}</span>
+                      <span>{item.label}</span>
+                      {currentSection===item.id && <Check size={13} aria-hidden="true" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="bw-nav" role="group" aria-label="Page history">
+            <button type="button" className="bw-navbtn" onClick={onBack} disabled={!canBack} aria-label="Back" title="Back"><ChevronLeft size={17} /></button>
+            <button type="button" className="bw-navbtn" onClick={onForward} disabled={!canForward} aria-label="Forward" title="Forward"><ChevronRight size={17} /></button>
+          </div>
+        </div>
+
+        <div className="bw-address" aria-live="polite" aria-label="Current website address" title={path}>
+          <Lock size={11} aria-hidden="true" />
+          <span className="bw-address-text">{path}</span>
+          <button type="button" className="bw-reload" onClick={onReload} aria-label="Reload current page" title="Reload"><RotateCw size={14} /></button>
+        </div>
+
+        <div className="bw-bar-end">
+          <button type="button" className={`bw-share-btn${shareFeedback?' has-feedback':''}`} onClick={onShare} aria-label={shareFeedback||'Share this page'} title={shareFeedback||'Share'}>
+            {shareFeedback ? <Check size={16} /> : <Share2 size={16} />}
+            <span className="bw-share-feedback">{shareFeedback}</span>
           </button>
         </div>
       </div>
-      <div className="bw-address" aria-live="polite" aria-label="Current website address" title={path}>
-        <Lock size={10} aria-hidden="true" />
-        <span className="bw-address-text">{path}</span>
-      </div>
-      <div className="bw-bar-end" aria-hidden="true">
-        <span className="bw-tool-mark"><ExternalLink size={14} /></span>
-        <span className="bw-tool-mark bw-tool-add"><Plus size={15} /></span>
-      </div>
+
+      {minimized ? (
+        <div className="bw-minimized" role="status">
+          <span>Portfolio window minimized</span>
+          <button type="button" className="bw-restore-btn" onClick={onReopen}>Restore window</button>
+        </div>
+      ) : (
+        <div className="bw-body">
+          {sidebarOpen && (
+            <aside className="bw-sidebar" id="bw-sidebar" aria-label="Portfolio navigation">
+              <p className="bw-sidebar-label">Favourites</p>
+              <nav className="bw-sidebar-nav">
+                {NAV_ITEMS.map((item,index) => (
+                  <button key={item.id} type="button" className={`bw-sidebar-link${currentSection===item.id?' is-current':''}`} onClick={() => selectSection(item.id)} aria-current={currentSection===item.id?'page':undefined}>
+                    <span className="bw-menu-index">{String(index).padStart(2,'0')}</span>{item.label}
+                  </button>
+                ))}
+              </nav>
+            </aside>
+          )}
+          <div className="bw-main">
+            {tabs && <div className="bw-tabs-row">{tabs}</div>}
+            <div className="bw-viewport">{children}</div>
+          </div>
+        </div>
+      )}
     </div>
-    {tabs && <div className="bw-tabs-row">{tabs}</div>}
-    <div className="bw-viewport">{children}</div>
-  </div>
-);
+  );
+};
 
 // ─── Publication Modal ────────────────────────────────────────────────────────
 const PubModal = ({ note, onClose }) => {
@@ -988,6 +1078,11 @@ export default function App() {
   const [selNote, setSelNote] = useState(null);
   const [imgError, setImgError] = useState(false);
   const [focusProject, setFocusProject] = useState(null);
+  const [windowClosed, setWindowClosed] = useState(false);
+  const [windowMinimized, setWindowMinimized] = useState(false);
+  const [windowMaximized, setWindowMaximized] = useState(false);
+  const [refreshTick, setRefreshTick] = useState(0);
+  const [shareFeedback, setShareFeedback] = useState('');
 
   const route = nav.entries[nav.index];
   const section = route.section;
@@ -1016,6 +1111,36 @@ export default function App() {
 
   const goForward = useCallback(() => {
     setNav(prev => (prev.index < prev.entries.length - 1 ? { ...prev, index: prev.index + 1 } : prev));
+  }, []);
+
+  const reloadCurrentView = useCallback(() => setRefreshTick(value => value + 1), []);
+
+  const shareCurrentPage = useCallback(async () => {
+    const url = window.location.href;
+    const data = { title: document.title, text: 'Abodunrin Charles portfolio', url };
+    const showFeedback = label => {
+      setShareFeedback(label);
+      window.setTimeout(() => setShareFeedback(''), 1800);
+    };
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share(data);
+        showFeedback('Shared');
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        showFeedback('Link copied');
+      } else {
+        window.prompt('Copy this link', url);
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      try {
+        await navigator.clipboard.writeText(url);
+        showFeedback('Link copied');
+      } catch {
+        window.prompt('Copy this link', url);
+      }
+    }
   }, []);
 
   const [themeMode, setThemeMode] = useState(() => {
@@ -1344,9 +1469,21 @@ export default function App() {
             canForward={canForward}
             onBack={goBack}
             onForward={goForward}
+            onReload={reloadCurrentView}
+            onShare={shareCurrentPage}
+            onClose={() => { setWindowClosed(true); setWindowMaximized(false); setWindowMinimized(false); }}
+            onMinimize={() => setWindowMinimized(true)}
+            onMaximize={() => setWindowMaximized(value => !value)}
+            onReopen={() => { setWindowClosed(false); setWindowMinimized(false); }}
+            onNavigate={navigate}
+            currentSection={section}
+            minimized={windowMinimized}
+            closed={windowClosed}
+            maximized={windowMaximized}
+            shareFeedback={shareFeedback}
             tabs={tabsNode}
           >
-            <div className="page" key={section}>{render()}</div>
+            <div className="page" key={`${section}-${tab||'default'}-${refreshTick}`}>{render()}</div>
           </BrowserWindow>
         </div>
       </main>

@@ -1452,7 +1452,7 @@ export default function App() {
   ) : null;
 
   return (
-    <div ref={rootRef} className="app" data-theme={resolvedTheme}>
+    <div ref={rootRef} className={`app${windowMaximized ? ' is-window-maximized' : ''}`} data-theme={resolvedTheme}>
       <canvas ref={canvasRef} className="bg-canvas" aria-hidden="true" />
       <Nav
         active={section}
@@ -1461,7 +1461,7 @@ export default function App() {
         setThemeMode={setThemeMode}
         resolvedTheme={resolvedTheme}
       />
-      <main id="main">
+      <main id="main" className={windowMaximized ? 'is-window-maximized' : undefined}>
         <div className="workspace">
           <BrowserWindow
             path={addressFor(route)}

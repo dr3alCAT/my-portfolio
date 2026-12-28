@@ -318,13 +318,52 @@ main {
 }
 .bw-closed-title { margin: 3px 0 0; color: var(--ink); font-size: 15px; font-weight: 600; }
 .bw-closed-copy { margin: 0 0 5px; color: var(--sub); font-size: 12px; }
-.bw.is-maximized {
-  position: fixed; z-index: 250; inset: 12px; display: flex; flex-direction: column;
-  border-radius: 16px; box-shadow: 0 26px 70px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.1);
+.app.is-window-maximized {
+  overflow: hidden;
 }
+
+main.is-window-maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+main.is-window-maximized .workspace {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+main.is-window-maximized .bw.is-maximized {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bw.is-maximized .bw-bar { flex: 0 0 auto; }
 .bw.is-maximized .bw-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-.bw.is-maximized .bw-main { display: flex; flex-direction: column; min-height: 0; }
-.bw.is-maximized .bw-viewport { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.bw.is-maximized .bw-sidebar { overflow-y: auto; }
+.bw.is-maximized .bw-main { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.bw.is-maximized .bw-tabs-row { flex: 0 0 auto; }
+.bw.is-maximized .bw-viewport { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 
 .bw-tabs-row {
   position: relative;
@@ -2498,7 +2537,6 @@ main {
     position: absolute; z-index: 12; inset: 0 auto 0 0;
     width: min(230px, 82%); box-shadow: 12px 0 30px rgba(0,0,0,.12);
   }
-  .bw.is-maximized { inset: 6px; }
   .bw-tabs-row { padding: 7px 8px 0; }
   .folder-tab { min-height: 38px; padding: 9px 12px 10px; font-size: 12px; }
   .folder-tab.is-active { padding-bottom: 11px; }

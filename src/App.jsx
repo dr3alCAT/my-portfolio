@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
-  BookOpen, Mail, Github, Linkedin, ArrowUpRight,
+  BookOpen, Mail, Github, Linkedin,
   Sigma, Menu, X, ExternalLink, ChevronUp, Sun, Moon
 } from 'lucide-react';
 
@@ -372,7 +372,7 @@ const MathNote = ({note,onOpen}) => {
 const SKILL_SETS = [
   {category:'Languages & Environments',skills:['C','C++','Python','JavaScript','MATLAB','LabVIEW','LaTeX']},
   {category:'Embedded Platforms',skills:['ESP32','Arduino','FreeRTOS','Embedded Linux']},
-  {category:'Software, AI & Product',skills:['React','Supabase','Three.js','Git','PostgreSQL','OpenCV']},
+  {category:'Software, AI & Product',skills:['React','TypeScript','Supabase','Three.js','Git','PostgreSQL','OpenCV','NumPy','PyAV']},
   {category:'Core Domains',skills:['Embedded Systems','Signal Processing','Control Theory','Computer Vision','Mathematical Analysis']},
 ];
 
@@ -392,7 +392,7 @@ const PROJECTS = [
     link:'https://github.com/dr3alCAT/mycv2',
   },
   {
-    title:'ESP32-CAM Smart Doorbell System',
+    title:'ESP32-CAM Smart Doorbell Pro',
     tech:['ESP32-CAM','C++','Telegram API','FreeRTOS'],
     description:'Full-stack embedded system with Telegram bot integration, on-device face recognition, OLED status display, and relay-controlled door actuation — designed for reliability in real-world WiFi environments.',
     methodology:['Implemented frame validation and JPEG decompression error recovery for stable camera pipeline operation.','Engineered fast WiFi reconnection using RTC-cached BSSID/channel and static IP for sub-second recovery.','Designed ForceReply keyboard flows, anti-spam cooldowns, and inline Telegram keyboards for polished UX.'],
@@ -640,7 +640,7 @@ export default function App() {
           <div style={{display:'flex',gap:0,marginBottom:'clamp(22px,3vw,44px)',borderBottom:`1px solid ${C.border}`}}>
             {SKILL_SETS.map((s,i)=>(
               <button key={i} onClick={()=>setActiveSkill(i)}
-                style={{background:'none',border:'none',borderBottom:activeSkill===i?'2px solid #fff':'2px solid transparent',cursor:'pointer',padding:'clamp(8px,1.1vw,13px) clamp(12px,1.8vw,26px)',fontFamily:'monospace',fontSize:'clamp(10px,1vw,12px)',color:activeSkill===i?'#fff':C.muted,textTransform:'uppercase',letterSpacing:'0.1em',transition:'color 0.2s,border-color 0.2s',marginBottom:-1,whiteSpace:'nowrap'}}>
+                style={{background:'none',border:'none',borderBottom:activeSkill===i?`2px solid ${C.accent}`:'2px solid transparent',cursor:'pointer',padding:'clamp(8px,1.1vw,13px) clamp(12px,1.8vw,26px)',fontFamily:'monospace',fontSize:'clamp(10px,1vw,12px)',color:activeSkill===i?C.textHi:C.muted,textTransform:'uppercase',letterSpacing:'0.1em',transition:'color 0.2s,border-color 0.2s',marginBottom:-1,whiteSpace:'nowrap'}}>
                 {s.category}
               </button>
             ))}
@@ -741,8 +741,8 @@ export default function App() {
       <style>{`
         *,*::before,*::after{box-sizing:border-box;}
         html,body{margin:0;padding:0;width:100%;overflow-x:hidden;}
-        ::selection{background:#333;color:#fff;}
-        ::-webkit-scrollbar{width:3px;} ::-webkit-scrollbar-track{background:#0a0a0a;} ::-webkit-scrollbar-thumb{background:#262626;}
+        ::selection{background:var(--site-accent);color:var(--site-bg);}
+        ::-webkit-scrollbar{width:3px;} ::-webkit-scrollbar-track{background:var(--site-bg);} ::-webkit-scrollbar-thumb{background:var(--site-border-hi);}
         @keyframes modal-in{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
       `}</style>
 
